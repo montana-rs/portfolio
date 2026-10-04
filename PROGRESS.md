@@ -284,3 +284,8 @@ The first-pass graphics are implemented and are now being refined one at a time 
 - Added LinkedIn to Contact, Resume, and the footer.
 - Added PDF and DOCX resume downloads. The public PDF was regenerated from the current canonical DOCX rather than copying the older PDF unchanged.
 - Added a public Wazuh evidence roadmap covering current scope, the next redacted evidence captures, and explicit boundaries.
+
+## Certification and resume refresh — 2026-10-04
+
+- Updated the About and Resume pages to show CompTIA Security+ (SY0-701) certified October 3, 2026 rather than an upcoming exam.
+- Replaced the public PDF and DOCX downloads with the current canonical IT, Networking & Security resume from `~/resumes/`.

@@ -289,3 +289,8 @@ The first-pass graphics are implemented and are now being refined one at a time 
 
 - Updated the About and Resume pages to show CompTIA Security+ (SY0-701) certified October 3, 2026 rather than an upcoming exam.
 - Replaced the public PDF and DOCX downloads with the current canonical IT, Networking & Security resume from `~/resumes/`.
+
+## Graduation date update — 2026-11-17
+
+- Changed the expected B.S. Data Analytics completion from December 2026 to February 2027 on the About and Resume pages.
+- Patched the date in place in the public IT, Networking & Security DOCX (summary and education line) and regenerated the public PDF from that DOCX. No other resume content changed.

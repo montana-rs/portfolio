@@ -1,9 +1,25 @@
-# Portfolio
+# Montana Stake Portfolio
 
-Broad spectrum portfolio build for all of Montana's things and projects.
+Public portfolio for Montana Stake's IT systems, infrastructure, security practice, and related web work.
 
-The creative direction is deliberately open; use `SPEC.md` as the flexible product boundary, then develop visual
-and content slices before committing to reusable systems.
+Live site: https://montanars.com/
 
-See the Codex instructions in `AGENTS.md`, shared conventions in `../../AGENTS.md`, and the Codex workflow in
-`../../docs/CODEX-WORKFLOW.md`. `CLAUDE.md` remains available for Claude-compatible sessions.
+## Primary paths
+
+- `/work/it-systems-security/`: Proxmox, Linux and Windows systems, networking, recovery, Wazuh, and security-learning work
+- `/resume/`: current public resume with PDF and DOCX downloads
+- `/contact/`: email, phone, GitHub, and LinkedIn
+- `/about/`: professional background and current evidence boundaries
+
+Web development and browser experiments remain available under `/work/web-development/` as a secondary, route-isolated section. The old `/work/networking/` URL redirects to the current IT Systems + Security route.
+
+## Development
+
+```bash
+npm install
+npm run dev
+npm run build
+npm run preview
+```
+
+The site is repository-authored Astro with no CMS. Cloudflare Pages is deployed directly from the built `dist/` output because the Pages project is not GitHub-connected.

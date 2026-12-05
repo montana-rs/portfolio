@@ -18,7 +18,7 @@
 | Audio | `/work/audio/` | Sound, recording, composition, and listening projects | May evolve independently from other work sections |
 | Fabrication | `/work/fabrication/` | Objects, materials, tools, and handmade work | May evolve independently from other work sections |
 | Additional sections | `/work/<section>/` | Future disciplines or practices | Add without requiring existing sections to share a presentation model |
-| Contact | `/contact` | Contact details and links | Content and implementation will be provided later |
+| Contact | `/contact/` | Direct email, phone, GitHub, and LinkedIn channels | Public contact surface |
 
 ## 3. Creative constraints
 

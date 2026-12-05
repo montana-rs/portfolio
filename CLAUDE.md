@@ -1,27 +1,35 @@
-# CLAUDE.md — Portfolio
+# CLAUDE.md: Portfolio
 
 For Codex sessions, read `AGENTS.md` first. This file is retained for Claude-compatible sessions and does not override Codex instructions.
 
 ## What this is
 
-Portfolio — personal portfolio site. Type: experimental · Live at: pre-launch · Repo: not yet created.
+Portfolio site for Montana Stake. Type: live Astro site. Delivery: static output on Cloudflare Pages through direct Wrangler uploads. The repository is public and repository-authored.
 
 ## Stack
 
-- Astro, static output, deployed on Cloudflare from `main`
-- Content: content collections only until editing requirements are known
-- Commerce: none
-- Islands: none planned; justify any JavaScript in `DECISIONS.md`
+- Astro 7, static output
+- Repository-authored Astro, TypeScript, JavaScript, CSS, and inline SVG
+- Cloudflare Pages direct deployment from `dist/`
+- Isolated client runtimes for Proof Sheet, Input Sigil, First Known Use, and the site shell
+- No CMS, authentication, analytics, or contact-form backend
 
 ## Working rules
 
 1. Read `SPEC.md` and `PROGRESS.md` before working.
-2. Build in vertical slices: `npm run build` → visual check → update `PROGRESS.md` → commit.
-3. After two unsuccessful attempts at the same bug, document it in `PROGRESS.md` and escalate.
-4. Do not touch DNS, payment settings, or `.env`; propose changes first.
-5. Preserve keyboard access, alt text, visible focus, and reduced-motion fallbacks.
-6. Log notable decisions in `DECISIONS.md`.
+2. Build in vertical slices: `npm run build`, visual check, update `PROGRESS.md`, then commit.
+3. Preserve the IT Systems + Security front door, existing interactive routes, canonical redirects, and public-safe claim boundaries.
+4. Treat web-development and creative experiments as secondary, route-isolated work. Do not migrate First Known Use content into this repository.
+5. After two unsuccessful attempts at the same bug, document it in `PROGRESS.md` and escalate.
+6. Do not touch DNS, payment settings, or `.env`; propose changes first.
+7. Preserve keyboard access, alt text, visible focus, responsive layouts, and reduced-motion fallbacks.
+8. Log notable decisions in `DECISIONS.md`.
 
 ## Commands
 
-Commands will be added after the Astro app is scaffolded: `npm run dev`, `npm run build`, and `npm run preview`.
+```bash
+npm run dev
+npm run build
+npm run preview
+npx wrangler pages deploy dist --project-name montanars
+```

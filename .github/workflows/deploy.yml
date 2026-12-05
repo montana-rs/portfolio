@@ -1,0 +1,58 @@
+# Builds the site and deploys it to the existing Cloudflare Pages
+# direct-upload project `montanars` on every push to `main`.
+#
+# Security model:
+# - Runs only on pushes to `main` (and manual dispatch). It never runs on
+#   pull_request or pull_request_target, so forks cannot reach the secret.
+# - The Cloudflare token is an environment secret on the `production`
+#   environment, which is restricted to the `main` branch.
+# - The token is a Cloudflare API token scoped to Account > Cloudflare Pages > Edit.
+# - The token is exposed only to the final deploy step, not to `npm ci` or the
+#   build, so dependency install scripts never see it.
+# - Third-party actions are pinned to full commit SHAs. Wrangler comes from the
+#   lockfile, not a floating install.
+
+name: Deploy to Cloudflare Pages
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: pages-production
+  cancel-in-progress: false
+
+jobs:
+  deploy:
+    name: Build and deploy montanars
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    environment:
+      name: production
+      url: https://montanars.com
+    steps:
+      - name: Check out repository
+        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+
+      - name: Set up Node.js
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
+        with:
+          node-version: "22"
+
+      - name: Install dependencies
+        run: npm ci --no-audit --no-fund
+
+      - name: Build
+        run: npm run build
+
+      - name: Deploy to Cloudflare Pages
+        env:
+          CLOUDFLARE_API_TOKEN: ${{ secrets.CLOUDFLARE_API_TOKEN }}
+          CLOUDFLARE_ACCOUNT_ID: ${{ vars.CLOUDFLARE_ACCOUNT_ID }}
+        run: npx --no-install wrangler pages deploy dist --project-name montanars --branch main --commit-hash "$GITHUB_SHA"

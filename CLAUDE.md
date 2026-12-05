@@ -4,13 +4,13 @@ For Codex sessions, read `AGENTS.md` first. This file is retained for Claude-com
 
 ## What this is
 
-Portfolio site for Montana Stake. Type: live Astro site. Delivery: static output on Cloudflare Pages through direct Wrangler uploads. The repository is public and repository-authored.
+Portfolio site for Montana Stake. Type: live Astro site. Delivery: static output on Cloudflare Pages, deployed by GitHub Actions on every push to `main`. The repository is public and repository-authored.
 
 ## Stack
 
 - Astro 7, static output
 - Repository-authored Astro, TypeScript, JavaScript, CSS, and inline SVG
-- Cloudflare Pages direct deployment from `dist/`
+- Cloudflare Pages direct-upload project `montanars`, deployed from `dist/` by `.github/workflows/deploy.yml`
 - Isolated client runtimes for Proof Sheet, Input Sigil, First Known Use, and the site shell
 - No CMS, authentication, analytics, or contact-form backend
 
@@ -31,5 +31,6 @@ Portfolio site for Montana Stake. Type: live Astro site. Delivery: static output
 npm run dev
 npm run build
 npm run preview
-npx wrangler pages deploy dist --project-name montanars
 ```
+
+Production deploys happen in GitHub Actions on push to `main`; see `AGENTS.md`.

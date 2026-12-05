@@ -47,13 +47,11 @@ Until Astro exists, documentation validation replaces the build gate.
 
 ## Deployment workflow
 
-Cloudflare Pages is deployed directly from the built output because the `montanars` Pages project is not connected to GitHub. After `npm run build`, deploy production with:
+Production deploys run in GitHub Actions (`.github/workflows/deploy.yml`). Every push to `main` runs `npm ci`, `npm run build`, and `wrangler pages deploy dist --project-name montanars --branch main` against the existing `montanars` direct-upload Pages project. Pushing to `main` is therefore a production release; get explicit approval before pushing.
 
-```bash
-npx wrangler pages deploy dist --project-name montanars
-```
+The workflow reads `CLOUDFLARE_API_TOKEN` (a Pages-only API token) as a secret on the `production` GitHub environment, which is restricted to `main`, and reads `CLOUDFLARE_ACCOUNT_ID` from a repository variable. No Cloudflare credential is stored on a workstation. Do not add `pull_request` or `pull_request_target` triggers, do not pass the token to install or build steps, and keep actions pinned to full commit SHAs.
 
-Wrangler is a project dev dependency. Verify the returned `pages.dev` deployment URL and Cloudflare deployment status after each upload.
+After each push, verify the Actions run succeeded and check the returned `pages.dev` deployment URL. A manual `npx wrangler pages deploy dist --project-name montanars` remains a break-glass fallback only, with a short-lived scoped token rather than a stored `wrangler login`.
 
 ## Quality and stop conditions
 

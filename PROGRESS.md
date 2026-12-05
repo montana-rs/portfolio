@@ -294,3 +294,9 @@ The first-pass graphics are implemented and are now being refined one at a time 
 
 - Changed the expected B.S. Data Analytics completion from December 2026 to February 2027 on the About and Resume pages.
 - Patched the date in place in the public IT, Networking & Security DOCX (summary and education line) and regenerated the public PDF from that DOCX. No other resume content changed.
+
+## Deployment moved to GitHub Actions — 2026-12-05
+
+- Added `.github/workflows/deploy.yml`: push to `main` builds the site and deploys `dist/` to the `montanars` Pages project with a Pages-only API token held as a `production` environment secret.
+- Updated `AGENTS.md`, `CLAUDE.md`, `README.md`, and `DECISIONS.md` to make GitHub Actions the standard deploy path and manual Wrangler uploads a break-glass fallback.
+- The primary working copy is now on Minilla at `~/Projects/portfolio`; the former Anguirus checkout's uncommitted doc updates were committed separately before the switch.

@@ -22,4 +22,4 @@ npm run build
 npm run preview
 ```
 
-The site is repository-authored Astro with no CMS. Cloudflare Pages is deployed directly from the built `dist/` output because the Pages project is not GitHub-connected.
+The site is repository-authored Astro with no CMS. A GitHub Actions workflow builds the site and uploads `dist/` to the Cloudflare Pages project `montanars` on every push to `main`.

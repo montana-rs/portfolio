@@ -29,37 +29,40 @@ import Base from '../../layouts/Base.astro';
       </div>
       <div class="about-page__cards">
         <article>
-          <p class="about-page__label">01 / operations</p>
+          <p class="about-page__label">01 / operations &amp; IT support</p>
           <h3>Support people and systems</h3>
-          <p>Business technology administration, first-line troubleshooting, incident escalation, documentation, staff training, and customer-impact awareness.</p>
+          <p>Paid first-line IT support (30–50 PCs provisioned, printers, Wi-Fi/routers, decommissioning) plus six years supervising five staff, administering business systems, and writing clear SOPs.</p>
         </article>
         <article>
           <p class="about-page__label">02 / infrastructure</p>
           <h3>Build a system you can recover</h3>
-          <p>Proxmox virtualization, Linux and Windows guests, TrueNAS and ZFS storage, Pi-hole DNS filtering, Tailscale access, segmentation, snapshots, and layered backups.</p>
+          <p>Proxmox virtualization, Windows Server 2022 Active Directory lab with domain-joined Windows 11 client, Linux hosts, TrueNAS/ZFS mirrors, Pi-hole DNS filtering, Tailscale access, and layered backups.</p>
         </article>
         <article>
           <p class="about-page__label">03 / security</p>
           <h3>Make the signal useful</h3>
-          <p>Wazuh deployment, Linux alert triage, file integrity monitoring, vulnerability remediation, and narrow custom detection-rule work tested against controlled signals.</p>
+          <p>CompTIA Security+ (SY0-701), Wazuh SIEM deployment and Linux alert triage, FIM and CVE remediation, custom SSH detection rule (ATT&amp;CK T1110.001), hypervisor nftables hardening, and live ecommerce fraud mitigation.</p>
         </article>
         <article>
-          <p class="about-page__label">04 / web</p>
-          <h3>Make the interface hold up</h3>
-          <p>Astro, TypeScript, JavaScript, browser workers, local image processing, CI security controls, deployment workflows, and accessible interaction design.</p>
+          <p class="about-page__label">04 / data &amp; engineering</p>
+          <h3>Automate and verify</h3>
+          <p>B.S. Data Analytics (Feb 2027), Python, SQL, TypeScript/JavaScript, CI secrets scanning (gitleaks), local LLM evaluation harnesses, and maintainer-confirmed upstream open-source bug fixes.</p>
         </article>
       </div>
     </section>
 
     <section class="about-page__section" aria-labelledby="evidence-title">
       <div>
-        <p class="eyebrow">Current evidence</p>
-        <h2 id="evidence-title">Implemented is not the same as planned.</h2>
+        <p class="eyebrow">Documented proof</p>
+        <h2 id="evidence-title">Inspectable build logs and upstream fixes.</h2>
       </div>
       <div class="about-page__copy">
-        <p>Wazuh 4.14.7 is deployed on Proxmox with one enrolled Linux agent. The evidence includes FIM live-fire testing, vulnerability triage and remediation, and a custom SSH detection rule with a narrow ATT&amp;CK mapping.</p>
-        <p>Windows Server 2022 is installed as a domain-controller candidate. AD DS promotion, domain clients, Windows telemetry, Sysmon, and Atomic Red Team remain future work.</p>
-        <p><a class="about-page__cta" href="/work/it-systems-security/">Read the public IT Systems + Security record <span aria-hidden="true">→</span></a></p>
+        <p>My public repositories document what I built, what broke, and how I verified it: Wazuh 4.14.7 deployment with FIM, CVE remediation, and a live-tested custom SSH detection rule; a Windows Server 2022 Active Directory domain controller (<code>homelab.local</code>) with a domain-joined Windows 11 client verified via <code>dcdiag</code>; and maintainer-confirmed upstream bug fixes in open-source inference engines.</p>
+        <p>
+          <a class="about-page__cta" href="/work/it-systems-security/">IT Systems + Security overview <span aria-hidden="true">→</span></a><br />
+          <a class="about-page__cta" href="https://github.com/montana-rs/homelab-docs" rel="external">github.com/montana-rs/homelab-docs <span aria-hidden="true">↗</span></a><br />
+          <a class="about-page__cta" href="https://github.com/montana-rs/local-llm-docs" rel="external">github.com/montana-rs/local-llm-docs <span aria-hidden="true">↗</span></a>
+        </p>
       </div>
     </section>
 

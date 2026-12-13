@@ -19,12 +19,12 @@ import Base from '../../../layouts/Base.astro';
         <p>I work from systems I have configured and used:</p>
         <ul>
           <li>Proxmox virtualization with Windows and Linux guests</li>
+          <li>Windows Server 2022 root domain controller (<code>homelab.local</code>) + domain-joined Windows 11 Enterprise client verified with <code>dcdiag</code></li>
           <li>TrueNAS, ZFS mirrors, snapshots, and layered backup practices</li>
-          <li>Pi-hole network-wide DNS filtering</li>
-          <li>Tailscale mesh networking with a subnet router</li>
-          <li>Network segmentation for an isolated Kali security-learning VM</li>
-          <li>Wazuh 4.14.7 deployment, Linux agent enrollment, FIM live-fire testing, and vulnerability triage</li>
-          <li>Remote service access, documented dependencies, and architecture decision records</li>
+          <li>Pi-hole network-wide DNS filtering and Tailscale mesh networking with a subnet router</li>
+          <li>Hypervisor SSH hardening (dedicated key, key-only auth, nftables LAN restriction) and an isolated Kali security-learning VM</li>
+          <li>Wazuh 4.14.7 deployment, Linux agent enrollment, FIM live-fire testing, CVE remediation/rescan, and custom SSH detection rule (ATT&amp;CK T1110.001)</li>
+          <li>Upstream open-source bug diagnosis and maintainer-confirmed fixes (<a href="https://github.com/montana-rs/local-llm-docs/blob/main/oss-contributions.md" rel="external">Colibri &amp; Lumabri ↗</a>)</li>
         </ul>
         <figure class="trust-map" aria-labelledby="trust-map-caption">
           <p class="trust-map__label">02 / public-safe trust boundary</p>
@@ -75,34 +75,37 @@ import Base from '../../../layouts/Base.astro';
     <section class="security-page__section" aria-labelledby="approach-title">
       <div>
         <p class="eyebrow">Security / working posture</p>
-        <h2 id="approach-title">Calibrated claims. Reproducible systems.</h2>
+        <h2 id="approach-title">Verified builds. Public build records.</h2>
       </div>
       <div class="security-page__copy">
-        <p>Wazuh is implemented within a narrow scope: deployment, one enrolled Linux agent, alert triage, FIM, vulnerability remediation, and custom detection-rule testing. The custom rule maps narrowly to ATT&amp;CK T1110.001.</p>
-        <p>Windows AD and deeper adversarial lab work are still in progress. I document what is implemented and label the rest as next work.</p>
+        <p>Every lab milestone is verified end to end and documented in first-person build logs on GitHub: Wazuh SIEM deployment, FIM and CVE remediation/rescan, a custom SSH brute-force rule mapped to ATT&amp;CK T1110.001, hypervisor nftables hardening, and a promoted Windows Server 2022 Active Directory domain with a joined Windows 11 client.</p>
+        <p><a class="security-page__cta" href="https://github.com/montana-rs/homelab-docs" rel="external">Inspect full build logs on GitHub <span aria-hidden="true">↗</span></a></p>
       </div>
     </section>
 
     <section class="security-page__section" aria-labelledby="wazuh-evidence-title">
       <div>
-        <p class="eyebrow">Wazuh / evidence roadmap</p>
-        <h2 id="wazuh-evidence-title">From implementation to proof.</h2>
+        <p class="eyebrow">Public artifacts</p>
+        <h2 id="wazuh-evidence-title">Inspectable proof on GitHub.</h2>
       </div>
       <div class="security-page__artifacts">
         <article>
-          <p class="security-page__artifact-label">01 / current</p>
-          <h3>Implemented scope</h3>
-          <p>Wazuh deployment, one enrolled Linux agent, FIM live-fire testing, vulnerability triage, and one custom SSH rule mapped narrowly to ATT&amp;CK T1110.001.</p>
+          <p class="security-page__artifact-label">01 / SIEM &amp; detection</p>
+          <h3>Wazuh 4.14.7 Deployment &amp; Custom Rule</h3>
+          <p>All-in-one Proxmox deployment, Linux agent enrollment, FIM live-fire alert triage, High-severity CVE upgrade and clean rescan, and a custom SSH rule (ATT&amp;CK T1110.001) validated in <code>wazuh-logtest</code> and live traffic.</p>
+          <p class="security-page__artifact-note"><a href="https://github.com/montana-rs/homelab-docs/blob/main/wazuh-siem-build.md" rel="external">Read wazuh-siem-build.md ↗</a></p>
         </article>
         <article>
-          <p class="security-page__artifact-label">02 / next capture</p>
-          <h3>Make the work inspectable</h3>
-          <p>Publish redacted alert output, the rule ID and logtest result, a vulnerability finding and remediation record, timestamps, dashboard evidence, and retention or autostart notes.</p>
+          <p class="security-page__artifact-label">02 / Windows &amp; Active Directory</p>
+          <h3>Windows Server 2022 DC &amp; Domain Join</h3>
+          <p>Hardened Proxmox SSH access (nftables LAN-only), provisioned Windows Server 2022 (<code>WIN-DC</code>) promoted to root domain controller for <code>homelab.local</code>, synced NTP, and domain-joined a Windows 11 Enterprise client with clean <code>dcdiag</code> verification. OU/GPO policies and Windows telemetry are active next steps.</p>
+          <p class="security-page__artifact-note"><a href="https://github.com/montana-rs/homelab-docs/blob/main/windows-ad-lab-build.md" rel="external">Read windows-ad-lab-build.md ↗</a></p>
         </article>
         <article>
-          <p class="security-page__artifact-label">03 / boundary</p>
-          <h3>Keep the scope honest</h3>
-          <p>Windows telemetry, AD integration, Sysmon, broad ATT&amp;CK coverage, threat hunting, and Atomic Red Team remain separate work.</p>
+          <p class="security-page__artifact-label">03 / Engineering &amp; debugging</p>
+          <h3>Upstream Open-Source Fixes &amp; Risk Tracking</h3>
+          <p>Diagnosed configuration, overlay-loader, and multi-interface networking bugs in Colibri and Lumabri with minimal reproductions confirmed fixed by maintainers, alongside an open infrastructure risk log for thin-pool capacity.</p>
+          <p class="security-page__artifact-note"><a href="https://github.com/montana-rs/local-llm-docs/blob/main/oss-contributions.md" rel="external">Read oss-contributions.md ↗</a> · <a href="https://github.com/montana-rs/homelab-docs/blob/main/known-issues.md" rel="external">Read known-issues.md ↗</a></p>
         </article>
       </div>
     </section>
@@ -273,16 +276,10 @@ import Base from '../../../layouts/Base.astro';
           <p class="security-page__artifact-note">Restore timing and limits are the next evidence to publish.</p>
         </article>
         <article>
-          <p class="security-page__artifact-label">03 / next build</p>
-          <h3>Detection in the loop</h3>
-          <p>The remaining gap is Windows detection and adversarial validation. AD DS, domain clients, Windows telemetry, and controlled attack emulation remain next steps.</p>
-          <p class="security-page__artifact-note">They are separate from the Wazuh work already implemented.</p>
-        </article>
-        <article>
-          <p class="security-page__artifact-label">04 / in progress</p>
-          <h3>Windows domain-controller candidate</h3>
-          <p>Windows Server 2022 is installed and booted in a separate Proxmox VM. It is a candidate environment for future AD DS and Windows telemetry work, not a completed domain controller.</p>
-          <p class="security-page__artifact-note">AD DS, domain clients, GPOs, Windows Wazuh integration, and Sysmon remain open.</p>
+          <p class="security-page__artifact-label">03 / active next build</p>
+          <h3>Active Directory OU/GPO &amp; Windows Telemetry</h3>
+          <p>Extending the running <code>homelab.local</code> Windows Server 2022 domain controller and Windows 11 client with organizational units, least-privilege Group Policy objects, joiner/mover/leaver automation, and Windows event forwarding to Wazuh.</p>
+          <p class="security-page__artifact-note"><a href="https://github.com/montana-rs/homelab-docs/blob/main/network-architecture.md" rel="external">View redacted network architecture ↗</a></p>
         </article>
       </div>
     </section>

@@ -9,10 +9,39 @@ interface Props {
   theme?: string;
 }
 
-const defaultDescription = 'IT systems, security, and web development by Montana Stake. Infrastructure, Wazuh, and browser-native work.';
+const defaultDescription = 'IT support, infrastructure, security operations, and data analytics by Montana Stake. CompTIA Security+ certified; B.S. Data Analytics (Feb 2027).';
 const { title, description = defaultDescription, ogTitle, ogDescription, theme } = Astro.props;
 const normalizedTitle = title.replace(/ — Portfolio$/, '');
-const documentTitle = title === 'Portfolio' ? 'Montana Stake | IT systems, security, and web development' : `${normalizedTitle} | Montana Stake`;
+const documentTitle = title === 'Portfolio' ? 'Montana Stake | IT Support, Infrastructure, Security & Data Analytics' : `${normalizedTitle} | Montana Stake`;
+const personSchema = JSON.stringify({
+  '@context': 'https://schema.org',
+  '@type': 'Person',
+  name: 'Montana Stake',
+  url: 'https://montanars.com',
+  jobTitle: 'IT Support, Infrastructure & Security Operations Professional',
+  address: {
+    '@type': 'PostalAddress',
+    addressLocality: 'Chesterfield',
+    addressRegion: 'VA',
+    addressCountry: 'US',
+  },
+  sameAs: [
+    'https://github.com/montana-rs',
+    'https://www.linkedin.com/in/montana-stake/',
+  ],
+  knowsAbout: [
+    'IT Support',
+    'Linux',
+    'Windows Server',
+    'Active Directory',
+    'Proxmox',
+    'Wazuh SIEM',
+    'CompTIA Security+',
+    'Python',
+    'SQL',
+    'Data Analytics',
+  ],
+});
 const previewTitle = ogTitle ?? documentTitle;
 const previewDescription = ogDescription ?? description;
 const siteUrl = Astro.site ?? new URL('https://montanars.com');
@@ -50,6 +79,7 @@ const navigation = [
     <meta name="twitter:description" content={previewDescription} />
     <meta name="twitter:image" content={previewImageUrl} />
     <title>{documentTitle}</title>
+    <script type="application/ld+json" set:html={personSchema} />
     <ClientRouter />
   </head>
   <body data-page-theme={theme}>
@@ -73,7 +103,6 @@ const navigation = [
         <a href="/work/web-development/">Web development</a>
         <a href="/about/">About</a>
         <a href="/resume/">Resume</a>
-        <a href="/studio/">Studio</a>
         <a href="/contact/">Contact</a>
         <a href="https://github.com/montana-rs" rel="external">GitHub</a>
         <a href="https://www.linkedin.com/in/montana-stake/" rel="external">LinkedIn</a>

@@ -7,8 +7,8 @@ import Base from '../../layouts/Base.astro';
     <header class="resume-page__header">
       <p class="eyebrow">Resume / current public summary</p>
       <h1>IT, networking, and security.</h1>
-      <p class="resume-page__intro">An IT professional with an operations foundation and hands-on work across infrastructure, Wazuh, and web development.</p>
-      <p class="resume-page__availability">Available for remote, hybrid, or on-site work in Richmond, Virginia.</p>
+      <p class="resume-page__intro">CompTIA Security+ certified IT support and infrastructure specialist with paid technical support experience, six years of operations leadership, Python/SQL skills, and a B.S. in Data Analytics completing February 2027.</p>
+      <p class="resume-page__availability">Available immediately for on-site or hybrid work in Richmond/Chesterfield, Virginia, or remote.</p>
       <div class="resume-page__actions">
         <a class="resume-page__cta" href="/resume/Montana-Stake-Resume-IT-Networking-Security.pdf" download>Download resume (PDF) <span aria-hidden="true">↓</span></a>
         <a class="resume-page__cta" href="/resume/Montana-Stake-Resume-IT-Networking-Security.docx" download>Download resume (DOCX) <span aria-hidden="true">↓</span></a>
@@ -24,8 +24,8 @@ import Base from '../../layouts/Base.astro';
         <h2 id="summary-title">Technical work with operational consequences.</h2>
       </div>
       <div class="resume-page__copy">
-        <p>Administer business technology, troubleshoot customer-impacting issues, and build segmented infrastructure. Work across Proxmox, Linux and Windows systems, network services, DNS filtering, remote access, storage, recovery, and security controls.</p>
-        <p>Detected and mitigated a live card-testing attack against a production ecommerce platform. Current security evidence includes Wazuh deployment, Linux alert triage, FIM, vulnerability remediation, and custom detection-rule testing.</p>
+        <p>Combine paid first-line IT support and hardware lifecycle work with six years of customer-facing operations leadership, AP/AR reconciliation, and hands-on systems administration across Proxmox, Linux, Windows Server Active Directory, Wazuh SIEM, ZFS storage, and layered backups.</p>
+        <p>Detected and mitigated a live card-testing attack against a production ecommerce platform. Skilled in Python, SQL, incident documentation, and clear troubleshooting under operational pressure.</p>
       </div>
     </section>
 
@@ -36,15 +36,16 @@ import Base from '../../layouts/Base.astro';
       </div>
       <div class="resume-page__timeline">
         <article>
-          <p class="resume-page__label">January 2020 to July 2026 / Athens, Ohio</p>
-          <h3>Dirty Girl Coffee / Operations Manager</h3>
-          <p>Administered Square point-of-sale, WooCommerce ecommerce, financial platforms, and segregated operational and administrative email. Provided first-line troubleshooting for a team of 5+ during live operations, with downtime immediately affecting revenue.</p>
-          <p>Detected recurring failed $1 transactions as a card-testing attack, documented the payment integration weakness, escalated the issue, and implemented CAPTCHA-based mitigation after the vendor declined to remediate.</p>
+          <p class="resume-page__label">April 2023 to July 2024 / Independence, Ohio</p>
+          <h3>Quasar Energy Group / IT Support Technician &amp; AP/AR Specialist</h3>
+          <p>Served as first-line IT support for staff hardware, software, and connectivity issues. Provisioned approximately 30–50 new employee PCs (imaging, software installation, account setup) and configured network printers, Wi-Fi, and routers for new and relocated staff.</p>
+          <p>Audited roughly 20–50 decommissioned computers in storage to separate repairable units from scrap and wiped/removed drives before disposal. Processed 200+ invoices monthly and resolved billing discrepancies with customers and internal teams.</p>
         </article>
         <article>
-          <p class="resume-page__label">April 2023 to July 2024 / Independence, Ohio</p>
-          <h3>Quasar Energy Group / AP and AR Specialist</h3>
-          <p>Processed 200+ invoices monthly in internal financial systems, maintained accurate records, and resolved discrepancies through customer and vendor communication.</p>
+          <p class="resume-page__label">January 2020 to July 2026 / Athens, Ohio</p>
+          <h3>Dirty Girl Coffee / Operations Manager &amp; Roaster</h3>
+          <p>Directly supervised five hourly staff (shift scheduling, hiring, training, performance feedback) and administered Square POS, WooCommerce ecommerce, financial platforms, and segregated admin/operational email. Provided first-line troubleshooting during live operations where downtime caused immediate revenue loss.</p>
+          <p>Detected recurring failed $1 checkout transactions as an automated card-testing attack, documented the integration weakness, escalated to ownership and the payment vendor, and implemented CAPTCHA-based mitigation that stopped the activity.</p>
         </article>
       </div>
     </section>
@@ -56,19 +57,19 @@ import Base from '../../layouts/Base.astro';
       </div>
       <div class="resume-page__timeline">
         <article>
-          <p class="resume-page__label">Infrastructure and systems / ongoing</p>
-          <h3>Home Lab: IT Infrastructure and Network Administration</h3>
-          <p>Operate Proxmox with Windows and Linux guests, TrueNAS and ZFS storage, Pi-hole DNS filtering, Tailscale remote access, layered backups, and an isolated Kali security-learning VM.</p>
+          <p class="resume-page__label">Infrastructure and Active Directory / ongoing</p>
+          <h3>Home Lab: Proxmox, Active Directory &amp; Network Administration</h3>
+          <p>Operate Proxmox on upgraded workstation hardware with Windows and Linux guests, including a promoted Windows Server 2022 root domain controller (homelab.local) with a domain-joined Windows 11 client verified via dcdiag, plus TrueNAS ZFS mirrors, Pi-hole DNS filtering, Tailscale remote access, and layered backups. <a href="https://github.com/montana-rs/homelab-docs" rel="external">Read build logs ↗</a></p>
         </article>
         <article>
           <p class="resume-page__label">Security / implemented</p>
           <h3>Wazuh SIEM Lab: Deployment and Alert Triage</h3>
-          <p>Deployed Wazuh 4.14.7 as an all-in-one manager, indexer, Filebeat, and dashboard stack on Proxmox. Enrolled one Linux agent, validated FIM live-fire alerts, triaged and remediated a vulnerability finding, and wrote a custom SSH detection rule tested in logtest and live fire.</p>
+          <p>Deployed Wazuh 4.14.7 as an all-in-one manager, indexer, Filebeat, and dashboard stack on Proxmox. Enrolled a Linux agent, validated FIM live-fire alerts, triaged and remediated a CVE finding through rescan, and wrote a custom SSH brute-force rule (ATT&amp;CK T1110.001) verified in logtest and live fire. <a href="https://github.com/montana-rs/homelab-docs/blob/main/wazuh-siem-build.md" rel="external">Wazuh writeup ↗</a></p>
         </article>
         <article>
-          <p class="resume-page__label">Web / ongoing</p>
-          <h3>Secure Software Development Practice</h3>
-          <p>Use gitleaks secrets detection in pre-commit and CI workflows, pin internal dependencies to release tags, and maintain security review standards covering CSP, headers, client bundles, and bot protection.</p>
+          <p class="resume-page__label">Engineering &amp; open source / 2026</p>
+          <h3>Upstream Debugging &amp; Secure Development Practice</h3>
+          <p>Diagnosed and filed maintainer-confirmed upstream bug fixes in open-source inference engines (Colibri, Lumabri). Enforce gitleaks secrets detection in pre-commit and CI workflows, pin internal dependencies to release tags, and automate workflows in Python, SQL, and TypeScript. <a href="https://github.com/montana-rs/local-llm-docs/blob/main/oss-contributions.md" rel="external">OSS case studies ↗</a></p>
         </article>
       </div>
     </section>

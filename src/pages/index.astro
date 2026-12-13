@@ -4,14 +4,14 @@ import Base from '../layouts/Base.astro';
 
 <Base title="Portfolio">
   <section class="home-intro" aria-labelledby="home-title">
-    <p class="eyebrow">IT / systems / security / web</p>
-    <h1 id="home-title">IT systems, security, and web development.</h1>
-    <p class="home-intro__lede">I am Montana Stake, an IT professional with an operations background and hands-on work across infrastructure, security monitoring, and technical support.</p>
-    <p class="home-intro__role">Seeking junior IT systems, infrastructure, and security operations roles.</p>
-    <p class="home-intro__availability">Available for remote, hybrid, or on-site work in Richmond, Virginia.</p>
+    <p class="eyebrow">IT support / infrastructure / security / data</p>
+    <h1 id="home-title">IT systems, security, and technical operations.</h1>
+    <p class="home-intro__lede">I am Montana Stake — CompTIA Security+ certified, completing a B.S. in Data Analytics (Feb 2027), with paid IT support experience, six years of operations leadership, and hands-on Linux, Windows, Python, and SQL systems work.</p>
+    <p class="home-intro__role">Seeking IT support, field &amp; infrastructure systems, NOC/junior sysadmin, business/data operations, and associate security operations roles.</p>
+    <p class="home-intro__availability">Available immediately for on-site or hybrid work in Richmond/Chesterfield, Virginia, or remote.</p>
     <div class="home-intro__actions" aria-label="Primary actions">
-      <a class="home-intro__cta" href="#featured-work">View work <span aria-hidden="true">→</span></a>
-      <a class="home-intro__cta" href="/resume/">Resume <span aria-hidden="true">→</span></a>
+      <a class="home-intro__cta" href="#featured-work">View documented work <span aria-hidden="true">→</span></a>
+      <a class="home-intro__cta" href="/resume/">Resume &amp; downloads <span aria-hidden="true">→</span></a>
       <a class="home-intro__cta" href="/contact/">Contact <span aria-hidden="true">→</span></a>
     </div>
   </section>
@@ -19,13 +19,23 @@ import Base from '../layouts/Base.astro';
   <section class="featured-work" id="featured-work" aria-labelledby="featured-title">
     <div>
       <p class="eyebrow">Selected work</p>
-      <h2 id="featured-title">IT systems and security.</h2>
+      <h2 id="featured-title">Inspectable systems and build logs.</h2>
     </div>
     <div class="featured-work__list">
       <a href="/work/it-systems-security/">
         <span>01 / IT infrastructure + security</span>
         <strong>IT Systems + Security</strong>
-        <p>Proxmox, Linux and Windows systems, Wazuh monitoring, trust boundaries, and recovery work.</p>
+        <p>Proxmox virtualization, Windows Server Active Directory lab, Wazuh SIEM monitoring, trust boundaries, and ZFS recovery.</p>
+      </a>
+      <a href="https://github.com/montana-rs/homelab-docs" rel="external">
+        <span>02 / GitHub build records</span>
+        <strong>Homelab Security &amp; AD Lab Docs ↗</strong>
+        <p>First-person build logs covering Wazuh 4.14.7 deployment, custom SSH detection rule (ATT&amp;CK T1110.001), Windows Server 2022 DC promotion, and hypervisor nftables hardening.</p>
+      </a>
+      <a href="https://github.com/montana-rs/local-llm-docs" rel="external">
+        <span>03 / GitHub engineering + open source</span>
+        <strong>Local LLM Ops &amp; Upstream OSS Fixes ↗</strong>
+        <p>Repeatable model evaluation harness, QLoRA fine-tuning pipeline on SIEM telemetry, and maintainer-confirmed upstream bug fixes in Colibri and Lumabri.</p>
       </a>
     </div>
   </section>
